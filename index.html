@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hangul Sakura 2</title>
+<meta name="claude:search" content="Segunda app de estudio de coreano en español: ruta de 12 semanas, diálogos de viaje con audio, gramática de nivel inicial, carteles de supervivencia en Corea y biblioteca de recursos gratuitos. Complemento de Hangul Sakura.">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#b24b86"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Nunito:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Diseño: noche de cerezos. Rosa sakura, ciruela profunda, estrellas doradas. Disposición: una columna móvil con barra inferior. */
+:root{
+  --bg:#fff4f8;--bg2:#ffe3ee;--card:#ffffff;--ink:#3a2036;--mute:#86677e;
+  --rose:#e2517f;--rose-d:#c23868;--rose2:#ffd0e0;--lav:#7a5cd0;--gold:#f0aa22;--leaf:#2f9a77;--bad:#d0384f;--line:#f2d2df;
+  --shadow:0 6px 18px rgba(184,60,110,.12);
+  --fd:'Jua','Noto Sans KR',sans-serif;--fb:'Nunito','Noto Sans KR',system-ui,sans-serif;--fk:'Noto Sans KR','Nunito',sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1a1022;--bg2:#2b1938;--card:#2a1b36;--ink:#fde9f2;--mute:#c6a6bc;
+  --rose:#ff8fb5;--rose-d:#ff6e9c;--rose2:#4c2a47;--lav:#b9a3ff;--gold:#ffd166;--leaf:#6fd3ae;--bad:#ff7c91;--line:#46294d;
+  --shadow:0 6px 18px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1a1022;--bg2:#2b1938;--card:#2a1b36;--ink:#fde9f2;--mute:#c6a6bc;
+  --rose:#ff8fb5;--rose-d:#ff6e9c;--rose2:#4c2a47;--lav:#b9a3ff;--gold:#ffd166;--leaf:#6fd3ae;--bad:#ff7c91;--line:#46294d;
+  --shadow:0 6px 18px rgba(0,0,0,.35);color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:16px;line-height:1.5;padding-bottom:84px}
+h1,h2,h3{font-family:var(--fd);font-weight:400;margin:0;text-wrap:balance;line-height:1.2}
+h2{font-size:1.5rem}h3{font-size:1.15rem}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--lav);outline-offset:2px}
+.k{font-family:var(--fk);font-weight:500}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.petal{position:absolute;top:-24px;background:var(--rose2);opacity:.85;border-radius:80% 0 80% 0;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--dx),108vh,0) rotate(600deg)}}
+
+.top{position:sticky;top:0;z-index:20;padding:calc(10px + env(safe-area-inset-top)) 16px 12px;color:#fff;
+  background:radial-gradient(circle at 12% 30%,rgba(255,255,255,.9) 0 1px,transparent 2px),radial-gradient(circle at 38% 70%,rgba(255,236,170,.95) 0 1.4px,transparent 2.4px),radial-gradient(circle at 64% 22%,rgba(255,255,255,.8) 0 1px,transparent 2px),radial-gradient(circle at 86% 60%,rgba(255,236,170,.9) 0 1.5px,transparent 2.5px),linear-gradient(120deg,#6a3d8f,#b24b86 60%,#e2517f)}
+.top .row{max-width:720px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{font-family:var(--fd);font-size:1.3rem;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.logo small{font-family:var(--fb);font-size:.72rem;opacity:.85;display:block;line-height:1}
+.chips{display:flex;gap:6px}
+.chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:3px 10px;font-size:.82rem;font-weight:700;display:flex;gap:5px;align-items:center;white-space:nowrap}
+.star{width:14px;height:14px;fill:var(--gold)}
+
+main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:16px}
+.stack{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.card.hero{background:linear-gradient(135deg,var(--bg2),var(--card));overflow:hidden;position:relative}
+.muted{color:var(--mute);font-size:.92rem}
+.small{font-size:.85rem}
+.row{display:flex;gap:10px;align-items:center}
+.wrap{flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sp{height:6px}
+
+.btn{border:0;border-radius:14px;padding:12px 18px;background:var(--rose);color:#fff;font-weight:800;box-shadow:0 3px 0 var(--rose-d);transition:transform .08s}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--rose-d)}
+.btn.sec{background:var(--card);color:var(--rose-d);border:2px solid var(--rose2);box-shadow:none}
+.btn.ghost{background:transparent;color:var(--mute);box-shadow:none;padding:8px 10px}
+.btn.full{width:100%}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.ico{width:44px;height:44px;border-radius:50%;border:2px solid var(--rose2);background:var(--card);color:var(--rose-d);display:grid;place-items:center;flex:none}
+.ico svg{width:22px;height:22px}
+
+.bar{height:10px;border-radius:99px;background:var(--rose2);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--rose),var(--gold));border-radius:99px;transition:width .4s}
+
+.tree{width:120px;flex:none}
+.big{font-family:var(--fk);font-size:5.5rem;line-height:1.1;text-align:center;color:var(--rose-d);font-weight:500}
+.big.sm{font-size:3.4rem}.big.xs{font-size:2.2rem}
+.big.pl{font-family:var(--fb);color:var(--ink);font-weight:800}
+.big.q{font-size:1.25rem;line-height:1.45}
+.rom{text-align:center;font-weight:800;font-size:1.25rem}
+.es{text-align:center;color:var(--mute)}
+.pill{display:inline-block;background:var(--rose2);color:var(--rose-d);font-weight:800;border-radius:99px;padding:2px 10px;font-size:.78rem}
+.pill.l{background:rgba(122,92,208,.14);color:var(--lav)}.pill.g{background:rgba(47,154,119,.15);color:var(--leaf)}
+
+.lv h3{display:flex;align-items:baseline;gap:8px}
+.unit{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:8px}
+.unit .b{width:48px;height:48px;border-radius:14px;background:var(--rose2);color:var(--rose-d);display:grid;place-items:center;font-family:var(--fk);font-weight:700;font-size:1rem;flex:none}
+.unit.done .b{background:var(--leaf);color:#fff}
+.unit.lock{opacity:.55}
+.unit.next{border-color:var(--rose);box-shadow:0 0 0 2px var(--rose2)}
+
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:13px 14px;text-align:center;font-weight:700;font-size:1.05rem;min-height:52px}
+.opt.k{font-size:1.35rem}
+.opt:active{background:var(--bg2)}
+.opt.ok{border-color:var(--leaf);background:rgba(47,154,119,.14)}
+.opt.no{border-color:var(--bad);background:rgba(208,56,79,.12)}
+.opt[disabled]{pointer-events:none}
+.fb{border-radius:14px;padding:12px 14px;margin-top:12px;font-weight:700}
+.fb.ok{background:rgba(47,154,119,.14);color:var(--leaf)}.fb.no{background:rgba(208,56,79,.12);color:var(--bad)}
+.fb .k,.fb b{color:var(--ink)}
+
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;text-align:left;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:4px;min-height:112px}
+.tile b{font-family:var(--fd);font-weight:400;font-size:1.1rem}
+.tile .t{font-family:var(--fk);font-size:1.6rem;color:var(--rose-d)}
+
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mc{aspect-ratio:3/4;border-radius:12px;border:2px solid var(--rose2);background:linear-gradient(160deg,var(--rose2),var(--bg2));display:grid;place-items:center;font-family:var(--fk);font-weight:700;font-size:1.25rem;color:transparent;padding:4px;text-align:center;line-height:1.15;overflow:hidden}
+.mc.up{background:var(--card);color:var(--ink);border-color:var(--rose)}
+.mc.fn{background:rgba(47,154,119,.16);color:var(--ink);border-color:var(--leaf);pointer-events:none}
+.mc.sm{font-size:.82rem}
+
+.chipbtn{border:2px solid var(--line);background:var(--card);border-radius:12px;min-width:46px;height:46px;padding:0 8px;font-family:var(--fk);font-size:1.3rem;font-weight:600}
+.chipbtn.on{border-color:var(--rose);background:var(--rose2);color:var(--rose-d)}
+.chips2{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.prev{font-family:var(--fk);font-size:5rem;text-align:center;color:var(--rose-d);min-height:6.5rem;line-height:1.3}
+
+.trace{position:relative;width:min(320px,100%);aspect-ratio:1;margin:0 auto;border:2px solid var(--rose2);border-radius:18px;background:
+  linear-gradient(var(--line),var(--line)) center/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat,var(--card);touch-action:none}
+.trace .g{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--fk);font-size:min(230px,62vw);color:var(--rose2);font-weight:400;line-height:1;pointer-events:none}
+.trace canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+input.txt{width:100%;font:inherit;font-family:var(--fk);font-size:1.4rem;text-align:center;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 14px;margin-top:8px}
+summary{cursor:pointer;padding:13px 0;font-weight:800;list-style:none;display:flex;gap:8px;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'＋';color:var(--rose);font-weight:900}
+details[open] summary::after{content:'－'}
+details .bd{padding:0 0 14px}
+.exs{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.exb{display:flex;gap:10px;align-items:baseline;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 12px;width:100%}
+.exb .k{font-size:1.15rem;color:var(--rose-d);font-weight:700}
+.exb span{font-size:.9rem;color:var(--mute)}
+
+.tl{position:relative;margin-left:8px;padding-left:18px;border-left:3px solid var(--rose2)}
+.tl .it{position:relative;margin-bottom:12px}
+.tl .it::before{content:'';position:absolute;left:-27px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--rose);border:3px solid var(--bg)}
+
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.tab{flex:none;border:2px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-weight:800;font-size:.9rem;color:var(--mute)}
+.tab.on{background:var(--rose);border-color:var(--rose);color:#fff}
+
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:2px}
+.nav button{flex:1;max-width:120px;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:12px;color:var(--mute);font-size:.72rem;font-weight:800}
+.nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav button.on{color:var(--rose-d);background:var(--rose2)}
+
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:50;font-weight:700;max-width:86vw;text-align:center}
+.banner{background:rgba(240,170,34,.16);border:1px solid var(--gold);border-radius:14px;padding:10px 12px;font-size:.88rem}
+.fact{border-left:4px solid var(--gold);padding-left:12px}
+a{color:var(--lav);font-weight:700}
+.res{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:8px}
+.res b{color:var(--lav)}
+.timer{font-family:var(--fd);font-size:1.4rem;color:var(--rose-d)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+td{padding:6px 4px;border-bottom:1px solid var(--line)}
+textarea{width:100%;min-height:80px;font:inherit;font-size:.8rem;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:8px}
+
+a.btn{display:inline-block;text-decoration:none;text-align:center}ul{padding-left:20px}h3{margin:10px 0 4px}
+
+</style></head><body>
+<div class="petals" id="petals" aria-hidden="true"></div><header class="top" id="top"></header><main id="app"></main>
+<nav class="nav" aria-label="Secciones"><button data-t="ruta" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Ruta</button><button data-t="dial" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Diálogos</button><button data-t="gram" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v15h-6a3 3 0 0 0-2 1 3 3 0 0 0-2-1H4z"/><path d="M12 5v15"/></svg>Gramática</button><button data-t="surv" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Sobrevivir</button><button data-t="lib" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4v16H5zM11 4h4v16h-4zM17 6l3 1-3 13-3-1z"/></svg>Biblioteca</button></nav>
+<script>
+/* ===== Contenido de Ruta y Biblioteca ===== */
+// Diálogos: [id, título ES, título KO, nota, [[quien, ko, rom, es], ...]]
+const DIAL = [
+['intro','Presentarse','자기소개','Frase útil: 만나서 반갑습니다 se dice al conocer a alguien.',[
+ ['A','안녕하세요. 저는 마리아예요.','annyeonghaseyo. jeoneun mariayeyo.','Hola. Soy María.'],
+ ['B','만나서 반갑습니다.','mannaseo bangapseumnida.','Mucho gusto.'],
+ ['A','저는 푸에르토리코 사람이에요.','jeoneun puereutoriko saramieyo.','Soy de Puerto Rico.'],
+ ['B','한국어를 공부해요?','hangugeoreul gongbuhaeyo?','¿Estudias coreano?'],
+ ['A','네, 조금 해요.','ne, jogeum haeyo.','Sí, un poco.']]],
+['rest','En el restaurante','식당에서','En muchos restaurantes pides con 주세요 (por favor, deme). La cuenta se suele pagar en la caja al salir.',[
+ ['직원','어서 오세요. 몇 분이세요?','eoseo oseyo. myeot buniseyo?','Bienvenido. ¿Cuántas personas son?'],
+ ['손님','두 명이에요.','du myeongieyo.','Somos dos.'],
+ ['직원','메뉴 여기 있습니다.','menyu yeogi itseumnida.','Aquí tiene el menú.'],
+ ['손님','비빔밥 하나 주세요.','bibimbap hana juseyo.','Un bibimbap, por favor.'],
+ ['직원','음료는요?','eumnyoneunyo?','¿Y para beber?'],
+ ['손님','물 주세요.','mul juseyo.','Agua, por favor.'],
+ ['손님','계산해 주세요.','gyesanhae juseyo.','La cuenta, por favor.']]],
+['taxi','En el taxi','택시에서','Muestra la dirección en el teléfono: es lo más seguro.',[
+ ['손님','이 주소로 가 주세요.','i jusoro ga juseyo.','Lléveme a esta dirección, por favor.'],
+ ['기사','네, 알겠습니다.','ne, algetseumnida.','Sí, entendido.'],
+ ['손님','얼마나 걸려요?','eolmana geollyeoyo?','¿Cuánto se tarda?'],
+ ['기사','삼십 분쯤 걸려요.','samsip bunjjeum geollyeoyo.','Unos treinta minutos.'],
+ ['손님','여기서 세워 주세요.','yeogiseo sewo juseyo.','Pare aquí, por favor.'],
+ ['손님','감사합니다.','gamsahamnida.','Gracias.']]],
+['shop','De compras','쇼핑','En las tiendas el precio suele ser fijo.',[
+ ['손님','이거 얼마예요?','igeo eolmayeyo?','¿Cuánto cuesta esto?'],
+ ['점원','만 오천 원이에요.','man ocheon wonieyo.','Son 15.000 wones.'],
+ ['손님','다른 색 있어요?','dareun saek isseoyo?','¿Tiene otro color?'],
+ ['점원','네, 흰색도 있어요.','ne, huinsaekdo isseoyo.','Sí, también hay blanco.'],
+ ['손님','그럼 이거 주세요.','geureom igeo juseyo.','Entonces deme este.'],
+ ['점원','카드로 하시겠어요?','kadeuro hasigesseoyo?','¿Va a pagar con tarjeta?'],
+ ['손님','네, 카드로 할게요.','ne, kadeuro halgeyo.','Sí, pago con tarjeta.']]],
+['hotel','En el hotel','호텔에서','Ten a mano el pasaporte y la reserva.',[
+ ['손님','예약했어요. 이름은 마리아예요.','yeyakhaesseoyo. ireumeun mariayeyo.','Tengo una reserva. Mi nombre es María.'],
+ ['직원','여권 좀 보여 주세요.','yeogwon jom boyeo juseyo.','Muéstreme su pasaporte, por favor.'],
+ ['손님','여기 있어요.','yeogi isseoyo.','Aquí tiene.'],
+ ['직원','체크아웃은 열한 시예요.','chekeuauseun yeolhan siyeyo.','La salida es a las once.'],
+ ['손님','와이파이 비밀번호가 뭐예요?','waipai bimilbeonhoga mwoyeyo?','¿Cuál es la contraseña del wifi?'],
+ ['직원','여기 적혀 있어요.','yeogi jeokyeo isseoyo.','Está escrita aquí.']]],
+['dir','Preguntar direcciones','길 묻기','실례합니다 es la forma educada de llamar la atención de alguien.',[
+ ['손님','실례합니다. 지하철역이 어디예요?','sillyehamnida. jihacheolyeogi eodiyeyo?','Disculpe, ¿dónde está la estación de metro?'],
+ ['행인','저쪽으로 쭉 가세요.','jeojjogeuro jjuk gaseyo.','Siga recto por allá.'],
+ ['행인','그리고 오른쪽으로 도세요.','geurigo oreunjjogeuro doseyo.','Y gire a la derecha.'],
+ ['손님','멀어요?','meoreoyo?','¿Está lejos?'],
+ ['행인','아니요, 가까워요. 걸어서 오 분이에요.','aniyo, gakkawoyo. georeoseo o buniyeyo.','No, está cerca. A pie son cinco minutos.'],
+ ['손님','감사합니다.','gamsahamnida.','Gracias.']]],
+['cafe','En la cafetería','카페에서','En cafeterías se pide y se paga en el mostrador.',[
+ ['손님','아이스 아메리카노 한 잔 주세요.','aiseu amerikano han jan juseyo.','Un americano frío, por favor.'],
+ ['직원','매장에서 드세요? 가져가세요?','maejangeseo deuseyo? gajyeogaseyo?','¿Lo toma aquí o para llevar?'],
+ ['손님','가져갈게요.','gajyeogalgeyo.','Para llevar.'],
+ ['직원','사천오백 원입니다.','sacheon obaek wonimnida.','Son 4.500 wones.'],
+ ['손님','카드 여기 있어요.','kadeu yeogi isseoyo.','Aquí tiene la tarjeta.']]],
+['pharm','En la farmacia','약국에서','Si es una emergencia llama al 119. Sigue siempre las indicaciones del farmacéutico y de la caja del medicamento.',[
+ ['손님','머리가 아파요.','meoriga apayo.','Me duele la cabeza.'],
+ ['약사','열도 있어요?','yeoldo isseoyo?','¿Tiene fiebre también?'],
+ ['손님','아니요, 열은 없어요.','aniyo, yeoreun eopseoyo.','No, no tengo fiebre.'],
+ ['약사','이 약을 드세요.','i yageul deuseyo.','Tome esta medicina.'],
+ ['손님','감사합니다.','gamsahamnida.','Gracias.']]],
+['imm','En inmigración','입국 심사','Ten a mano el pasaporte y los datos de tu alojamiento.',[
+ ['직원','여권을 보여 주세요.','yeogwoneul boyeo juseyo.','Muéstreme su pasaporte, por favor.'],
+ ['직원','방문 목적이 뭐예요?','bangmun mokjeogi mwoyeyo?','¿Cuál es el motivo de su visita?'],
+ ['손님','여행이에요.','yeohaengieyo.','Es un viaje de turismo.'],
+ ['직원','얼마나 계실 거예요?','eolmana gyesil geoyeyo?','¿Cuánto tiempo se quedará?'],
+ ['손님','일주일이에요.','iljuirieyo.','Una semana.']]]
+];
+
+// Gramática de nivel inicial: [patrón, significado, regla, ejemplo ko, rom, es]
+const GRAM = [
+['-고 싶다','querer + verbo','Raíz del verbo + 고 싶다.','한국에 가고 싶어요.','hanguge gago sipeoyo.','Quiero ir a Corea.'],
+['-(으)ㄹ 수 있다/없다','poder / no poder','Raíz + ㄹ 수 있다(tras vocal) o 을 수 있다 (tras consonante).','한국어를 읽을 수 있어요.','hangugeoreul ilgeul su isseoyo.','Puedo leer coreano.'],
+['-아/어야 하다','tener que','Raíz + 아야 (vocal ㅏ, ㅗ) o 어야 + 하다.','지금 가야 해요.','jigeum gaya haeyo.','Tengo que ir ahora.'],
+['-(으)ㄹ까요?','¿quieres que…? / ¿…vamos?','Propone algo a otra persona.','같이 갈까요?','gachi galkkayo?','¿Vamos juntos?'],
+['-(으)ㅂ시다','hagamos…','Propuesta formal. Entre amigos se usa más -아/어요.','같이 먹읍시다.','gachi meogeupsida.','Comamos juntos.'],
+['-아/어 보다','probar a hacer algo','Raíz + 아/어 보다.','김치를 먹어 봤어요.','gimchireul meogeo bwasseoyo.','Probé el kimchi.'],
+['-(으)ㄹ 거예요','futuro / planes','Raíz + ㄹ 거예요 o 을 거예요.','내일 갈 거예요.','naeil gal geoyeyo.','Mañana iré.'],
+['-지만','pero','Raíz + 지만.','비싸지만 맛있어요.','bissajiman masisseoyo.','Es caro, pero rico.'],
+['-(으)니까','porque / ya que','Da la razón de una orden o propuesta.','비가 오니까 우산을 가져가세요.','biga onikka usaneul gajyeogaseyo.','Como llueve, lleve paraguas.'],
+['-(으)면','si','Condición.','시간이 있으면 같이 가요.','sigani isseumyeon gachi gayo.','Si tienes tiempo, vamos juntos.'],
+['-아/어서','porque / y luego','Razón o secuencia.','아파서 못 갔어요.','apaseo mot gasseoyo.','Estaba enfermo y no pude ir.'],
+['안 / 못','no / no poder','안 niega; 못 dice que no puedes.','안 가요. 못 가요.','an gayo. mot gayo.','No voy. No puedo ir.'],
+['N보다','más que N','Compara dos cosas.','커피보다 차가 좋아요.','keopiboda chaga joayo.','El té me gusta más que el café.'],
+['N한테 / N에게','a (una persona)','Marca a quien recibe la acción.','친구한테 선물을 줬어요.','chinguhante seonmureul jwosseoyo.','Le di un regalo a un amigo.'],
+['N부터 N까지','desde… hasta…','Tiempo o lugar.','아홉 시부터 다섯 시까지 일해요.','ahop sibuteo daseot sikkaji ilhaeyo.','Trabajo de nueve a cinco.'],
+['N(으)로','con / en (medio)','Medio de transporte o herramienta.','버스로 가요.','beoseuro gayo.','Voy en autobús.']
+];
+
+// Preguntas de gramática: q|correcta|mala1|mala2|explicación
+const GQ2 = `Quiero ir a Corea: 한국에 ( ).|가고 싶어요|가고 있어요|가지 않아요|-고 싶다 expresa deseo.
+Puedo leer coreano: 한국어를 읽을 ( ) 있어요.|수|것|때|-(으)ㄹ 수 있다 significa poder.
+Tengo que ir ahora: 지금 ( ) 해요.|가야|가면|가서|-아/어야 하다 expresa obligación.
+Probé el kimchi: 김치를 먹어 ( ).|봤어요|갔어요|줬어요|-아/어 보다 es probar a hacer algo.
+Es caro, pero rico: 비싸( ) 맛있어요.|지만|니까|면|-지만 une dos ideas opuestas.
+Como llueve, lleve paraguas: 비가 ( ) 우산을 가져가세요.|오니까|오고|오지만|-(으)니까 da la razón de una orden.
+Voy en autobús: 버스( ) 가요.|로|를|에게|(으)로 indica el medio de transporte.
+Le di un regalo a un amigo: 친구( ) 선물을 줬어요.|한테|부터|보다|한테 marca a la persona que recibe.
+Trabajo de nueve a cinco: 아홉 시( ) 다섯 시까지 일해요.|부터|보다|로|부터 … 까지 = desde … hasta.
+El té me gusta más que el café: 커피( ) 차가 좋아요.|보다|부터|에게|N보다 compara.
+Mañana iré: 내일 갈 ( ).|거예요|거였어요|수 없어요|-(으)ㄹ 거예요 es el futuro.
+¿Vamos juntos?: 같이 ( )?|갈까요|갔어요|가지만|-(으)ㄹ까요? propone algo.
+No puedo ir: 저는 ( ) 가요.|못|안 해|너무|못 + verbo = no poder.
+Si tienes tiempo, vamos: 시간이 있( ) 같이 가요.|으면|으니까|지만|Tras consonante ㅆ se usa -으면.`;
+
+// Carteles y palabras de supervivencia: [ko, rom, es, nota]
+const SURV = [
+['입구','ipgu','Entrada',''],['출구','chulgu','Salida','En el metro cada salida tiene un número.'],
+['비상구','bisanggu','Salida de emergencia',''],['화장실','hwajangsil','Baño',''],
+['금연','geumyeon','Prohibido fumar',''],['주차장','juchajang','Estacionamiento',''],
+['무료','muryo','Gratis',''],['할인','harin','Descuento',''],
+['휴무','hyumu','Día de descanso (cerrado)',''],['영업 중','yeongeop jung','Abierto',''],
+['준비 중','junbi jung','En preparación (aún no abre)',''],['당기세요','dangigiseyo','Tire (de la puerta)',''],
+['미세요','miseyo','Empuje (la puerta)',''],['환승','hwanseung','Transbordo (metro)',''],
+['지하철','jihacheol','Metro',''],['편의점','pyeonuijeom','Tienda de conveniencia',''],
+['약국','yakguk','Farmacia',''],['병원','byeongwon','Hospital',''],
+['은행','eunhaeng','Banco',''],['환전','hwanjeon','Cambio de divisas',''],
+['매표소','maepyoso','Taquilla','']
+];
+const EMERG = [
+['112','Policía','Para delitos y peligro.'],
+['119','Bomberos y ambulancia','Para incendios y urgencias médicas.'],
+['1330','Línea de turismo de Corea (KTO)','Atención al turista con intérpretes.'],
+['1339','Información médica y de enfermedades infecciosas','Línea del gobierno coreano.'],
+['1345','Inmigración','Consultas de extranjeros.']
+];
+
+// Plan de 12 semanas
+const PLAN = [
+['Semana 1','Hangul: vocales y consonantes',['Unidades 1 y 2 de Hangul Sakura','Escribe cada letra tres veces','Juego «Rápido» 5 minutos al día']],
+['Semana 2','Sílabas y lectura',['Unidades 3 y 4 de Hangul Sakura','Taller de sílabas todos los días','Lee en voz alta carteles de la pestaña Sobrevivir']],
+['Semana 3','Saludos y números',['Unidad de saludos','Unidad de números','Diálogo «Presentarse»']],
+['Semana 4','Vocabulario básico y cortesía',['Tarjetas con repaso espaciado cada día','Diálogo «En la cafetería»','Aprende 10 palabras nuevas']],
+['Semana 5','Partículas básicas',['Estudia 은/는, 이/가 y 을/를 en Hangul Sakura','Repite en voz alta los ejemplos','Examen del nivel 1']],
+['Semana 6','Verbos en -아요/어요',['Unidad de verbos','Gramática: -고 싶다 y -(으)ㄹ 거예요','Diálogo «En el restaurante»']],
+['Semana 7','Pasado y futuro',['Repasa -았/었어요','Gramática: -아/어 보다 y -지만','Diálogo «De compras»']],
+['Semana 8','Hablar con confianza',['Diálogos «Taxi» y «Hotel»','Repite cada línea (práctica de eco)','Examen del nivel 2']],
+['Semana 9','Conectar ideas',['Gramática: -(으)니까, -(으)면, -아/어서','Gramática: 한테, 부터… 까지, (으)로','Diálogo «Preguntar direcciones»']],
+['Semana 10','Sobrevivir en Corea',['Estudia carteles y palabras de supervivencia','Memoriza los números de emergencia','Diálogos «Farmacia» e «Inmigración»']],
+['Semana 11','Práctica tipo examen',['Simulacro no oficial de esta app','Practica con las preguntas diarias de la web oficial de TOPIK','Examen del nivel 3']],
+['Semana 12','Repaso y hablantes reales',['Repasa tus errores','Primera conversación con un hablante nativo (intercambio de idiomas)','Examen final de Hangul Sakura']]
+];
+
+// Biblioteca: [categoría, nombre, url, coste, idioma, descripción]
+const LIB = [
+['Cursos oficiales','Online King Sejong Institute','https://www.iksi.or.kr/lms/main/main.do','Registro gratis','Español y otros','Plataforma en línea del Instituto King Sejong, con programas para principiantes en español.'],
+['Cursos oficiales','Nuri-Sejong Hakdang','https://www.sejonghakdang.org','Gratis','8 idiomas, incluido español','Cursos y materiales oficiales para aprender coreano.'],
+['Cursos oficiales','TOPIK, videolecciones','https://www.topik.go.kr','Gratis','Varios idiomas','Sección Study TOPIK: videolecciones y la pregunta del día.'],
+['Cursos universitarios','Coursera: First Step Korean (Yonsei)','https://www.coursera.org/search?query=first%20step%20korean','Gratis para auditar','Inglés, subtítulos en español','Curso universitario para empezar desde cero. El certificado es de pago.'],
+['Cursos universitarios','FutureLearn: El alfabeto coreano','https://www.futurelearn.com/search?q=korean+alphabet','Revisa en la página','Inglés','Curso sobre el Hangul del Instituto King Sejong. Comprueba el coste actual.'],
+['Televisión y vídeo','KBS World, Let\'s Learn Korean','https://world.kbs.co.kr','Gratis','Varios, incluido español','Lecciones de la televisión pública coreana.'],
+['Televisión y vídeo','Talk To Me In Korean (YouTube)','https://www.youtube.com/results?search_query=Talk+To+Me+In+Korean','Gratis','Inglés','Abre una búsqueda en YouTube del canal. Lecciones de coreano para principiantes.'],
+['Televisión y vídeo','KBS World, aprender coreano (YouTube)','https://www.youtube.com/results?search_query=KBS+WORLD+Learn+Korean','Gratis','Varios','Abre una búsqueda en YouTube.'],
+['Gramática y práctica','How To Study Korean','https://www.howtostudykorean.com','Gratis','Inglés','Unidades de gramática con audio y ejercicios.'],
+['Gramática y práctica','Talk To Me In Korean, cursos','https://talktomeinkorean.com','Cuenta gratuita con contenido básico','Inglés','Lecciones y podcast. Parte del contenido es de pago.'],
+['Diccionarios','Naver Dictionary','https://dict.naver.com','Gratis','Incluye coreano-español','El diccionario más usado en Corea, con audios.'],
+['Diccionarios','Diccionario Estándar (표준국어대사전)','https://stdict.korean.go.kr','Gratis','Coreano','Diccionario oficial del Instituto Nacional de la Lengua Coreana.'],
+['Diccionarios','Papago','https://papago.naver.com','Gratis','Incluye español','Traductor de Naver. Útil para frases sueltas; verifica las frases importantes.'],
+['Viajar','Visit Korea','https://english.visitkorea.or.kr','Gratis','Inglés y otros','Sitio oficial de la Organización de Turismo de Corea.'],
+['Viajar','Korea.net','https://www.korea.net','Gratis','Varios','Portal oficial del gobierno coreano.'],
+['Hablar con personas','HelloTalk','https://www.hellotalk.com','Gratis con compras en la app','Varios','Intercambio de idiomas por mensajes y voz.'],
+['Hablar con personas','Tandem','https://www.tandem.net','Gratis con plan de pago opcional','Varios','Intercambio de idiomas con hablantes nativos.'],
+['Centros culturales','Centro Cultural Coreano más cercano','https://www.google.com/search?q=centro+cultural+coreano+clases+de+coreano','Depende del centro','Depende del centro','Muchos centros culturales y Institutos King Sejong ofrecen clases. Algunas son gratuitas y otras de pago.']
+];
+
+const SAFE = [
+'No des tu dirección, tu número de teléfono ni datos bancarios a alguien que acabas de conocer en línea.',
+'Quedar en persona: hazlo en un lugar público y avisa a alguien de confianza.',
+'Nadie serio te pedirá dinero. Si alguien lo hace, bloquéalo y repórtalo en la app.',
+'Empieza por mensajes de texto y notas de voz. Puedes pasar a vídeo cuando te sientas cómodo.',
+'Prepara tres preguntas en coreano antes de cada conversación, por ejemplo: 이름이 뭐예요? (¿cómo te llamas?).'
+];
+
+</script><script>
+const $=(s,e=document)=>e.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const KEY='hangul-ruta-v1';
+let S=Object.assign({tasks:{},best:{},shadow:{},opts:{slow:false,rom:true}},(()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}})()||{});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let VOICE=null,NOVOICE=false;
+function loadVoice(){if(!('speechSynthesis' in window)){NOVOICE=true;return}const vs=speechSynthesis.getVoices();VOICE=vs.find(v=>/^ko/i.test(v.lang))||null;NOVOICE=vs.length>0&&!VOICE}
+if('speechSynthesis' in window){loadVoice();speechSynthesis.onvoiceschanged=loadVoice}
+function say(t,cb){
+  if(!('speechSynthesis' in window)){toast('Este navegador no tiene voz. Prueba en Chrome o Safari.');return}
+  try{const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';if(VOICE)u.voice=VOICE;u.rate=S.opts.slow?.55:.85;if(cb)u.onend=cb;speechSynthesis.cancel();speechSynthesis.speak(u);if(NOVOICE)toast('Tu dispositivo no tiene voz coreana instalada. Mira Ayuda.')}catch(e){}
+}
+let tt;function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.appendChild(t)}t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',2800)}
+const spk=(t,c='')=>`<button class="ico ${c}" data-act="say" data-t="${esc(t)}" aria-label="Escuchar">🔊</button>`;
+
+/* Preguntas */
+const parseQ=raw=>raw.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const p=l.split('|');return{pr:p[0],ok:p[1],w:[p[2],p[3]],ex:p[4]}});
+const gqs=()=>parseQ(GQ2).map(q=>({small:'Completa',pr:q.pr,k:false,opts:shuffle([{t:q.ok,ok:true},{t:q.w[0]},{t:q.w[1]}]),ex:q.ex}));
+function survQs(){const o=[];SURV.forEach(s=>{const w=shuffle(SURV.filter(x=>x!==s)).slice(0,2);o.push({small:'¿Qué significa?',pr:s[0],big:true,say:s[0],opts:shuffle([{t:s[2],ok:true},...w.map(x=>({t:x[2]}))]),ex:`${s[0]} (${s[1]}) = ${s[2]}.`});
+  const w2=shuffle(SURV.filter(x=>x!==s)).slice(0,2);o.push({small:'¿Cómo se escribe?',pr:s[2],opts:shuffle([{t:s[0],ok:true},...w2.map(x=>({t:x[0]}))]),k:true,ex:`${s[2]} = ${s[0]} (${s[1]}).`})});return o}
+function dialQs(){const all=[];DIAL.forEach(d=>d[4].forEach(l=>all.push([d[0],l])));const o=[];
+  DIAL.forEach(d=>{const ls=d[4];for(let i=0;i<ls.length-1;i++){const cur=ls[i],nx=ls[i+1];if(cur[0]===nx[0])continue;
+    const pool=all.filter(a=>a[0]!==d[0]&&a[1][1]!==nx[1]);const w=shuffle(pool).slice(0,2).map(a=>({t:a[1][1]}));
+    o.push({small:`${d[1]}. Te dicen:`,pr:cur[1],sub:cur[3],say:cur[1],opts:shuffle([{t:nx[1],ok:true},...w]),k:true,ex:`${nx[1]} (${nx[2]}) = ${nx[3]}`})}});return o}
+function simQs(){return shuffle([...shuffle(gqs()).slice(0,8),...shuffle(survQs()).slice(0,6),...shuffle(dialQs()).slice(0,6)])}
+
+/* Quiz */
+let Q=null;
+function runQuiz(title,qs,key,back,bid){Q={title,qs,i:0,ok:0,key,sel:null,back,backId:bid};view('quiz')}
+function vQuiz(){const q=Q.qs[Q.i],ans=Q.sel!=null;
+  const opts=q.opts.map((o,i)=>`<button class="opt ${q.k?'k':''} ${ans?(o.ok?'ok':i===Q.sel?'no':''):''}" data-act="ans" data-i="${i}" ${ans?'disabled':''}>${esc(o.t)}</button>`).join('');
+  const fb=ans?`<div class="fb ${q.opts[Q.sel].ok?'ok':'no'}">${q.opts[Q.sel].ok?'¡Correcto!':'Casi.'} <span style="font-weight:600">${esc(q.ex)}</span></div><button class="btn full" style="margin-top:12px" data-act="next">${Q.i+1<Q.qs.length?'Siguiente':'Ver resultado'}</button>`:'';
+  return `<div class="wrap"><div class="row" style="justify-content:space-between"><button class="btn ghost" data-act="go" data-v="${Q.back}" data-id="${Q.backId||''}">Salir</button><span class="pill">${Q.i+1} / ${Q.qs.length}</span></div>
+  <div class="bar" style="margin:10px 0"><i style="width:${Q.i/Q.qs.length*100}%"></i></div>
+  <div class="card"><p class="muted" style="text-align:center">${esc(q.small||'')}</p><div class="big ${q.big?'':'q'}" style="text-align:center;margin:10px 0">${esc(q.pr)} ${q.say?spk(q.say):''}</div>${q.sub?`<p class="muted" style="text-align:center">${esc(q.sub)}</p>`:''}<div class="opts">${opts}</div>${fb}</div></div>`}
+function vResult(){const p=Math.round(Q.ok/Q.qs.length*100);const b=S.best[Q.key]||0;if(p>b){S.best[Q.key]=p;save()}
+  const msg=p>=90?'¡Excelente!':p>=70?'¡Muy bien!':p>=50?'Vas por buen camino. Repasa y vuelve a intentarlo.':'Repasa la lección y vuelve a intentarlo. Equivocarse es parte de aprender.';
+  return `<div class="wrap"><div class="card hero" style="text-align:center"><div class="big">${p}%</div><h2>${esc(Q.title)}</h2><p>${Q.ok} de ${Q.qs.length} correctas. ${msg}</p><p class="muted">Mejor resultado: ${Math.max(p,b)}%</p><div class="stack"><button class="btn full" data-act="again">Otra vez</button><button class="btn ghost full" data-act="go" data-v="${Q.back}" data-id="${Q.backId||''}">Volver</button></div></div></div>`}
+
+/* Vistas */
+let V={name:'ruta'};
+function view(n,a){V=Object.assign({name:n},a||{});render()}
+function render(){
+  const m=$('#app');let h='';
+  switch(V.name){
+    case 'ruta':h=vRuta();break;case 'dial':h=vDial();break;case 'dd':h=vDD();break;case 'gram':h=vGram();break;case 'surv':h=vSurv();break;case 'lib':h=vLib();break;case 'help':h=vHelp();break;case 'quiz':h=vQuiz();break;case 'result':h=vResult();break;}
+  m.innerHTML=h;window.scrollTo(0,0);
+  const tab={ruta:'ruta',dial:'dial',dd:'dial',gram:'gram',surv:'surv',lib:'lib',help:'lib'}[V.name];
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+}
+function pct(){let t=0,d=0;PLAN.forEach((w,i)=>w[2].forEach((_,j)=>{t++;if(S.tasks[i+'-'+j])d++}));return[d,t]}
+function vRuta(){const[d,t]=pct();
+  const wk=PLAN.map((w,i)=>{const n=w[2].filter((_,j)=>S.tasks[i+'-'+j]).length;const open=V.open===i;
+    return `<div class="card"><button class="btn ghost full" style="justify-content:space-between;text-align:left" data-act="wk" data-i="${i}"><span><b>${esc(w[0])}</b><br><small class="muted">${esc(w[1])}</small></span><span class="pill ${n===3?'l':''}">${n}/3</span></button>
+    ${open?`<div class="stack" style="margin-top:10px">${w[2].map((x,j)=>`<label class="row" style="gap:10px;align-items:flex-start"><input type="checkbox" data-act="task" data-k="${i}-${j}" ${S.tasks[i+'-'+j]?'checked':''} style="width:22px;height:22px;margin-top:2px"><span>${esc(x)}</span></label>`).join('')}</div>`:''}</div>`}).join('');
+  return `<div class="wrap"><div class="card hero"><h2>Tu ruta de 12 semanas</h2><p>Esta app completa a Hangul Sakura. Aquí practicas conversaciones reales, gramática de nivel inicial y carteles que verás en Corea.</p><div class="bar" style="margin:10px 0"><i style="width:${d/t*100}%"></i></div><p class="muted">${d} de ${t} tareas hechas</p></div>
+  <div class="grid2"><button class="btn" data-act="sim">Simulacro (20 preguntas)</button><button class="btn sec" data-act="go" data-v="help">Instalar la app</button></div>
+  <p class="muted small" style="margin:8px 4px">El simulacro es un ejercicio propio, no es el examen oficial. Para practicar con el examen real usa la sección de TOPIK de la Biblioteca.</p>
+  <div class="stack" style="margin-top:8px">${wk}</div></div>`}
+function vDial(){return `<div class="wrap"><div class="card hero"><h2>Diálogos de viaje</h2><p>Escucha cada línea, repítela en voz alta y practica qué responder.</p></div><div class="stack">${DIAL.map(d=>`<button class="card btn ghost" style="text-align:left;display:block;width:100%" data-act="dd" data-id="${d[0]}"><b>${esc(d[1])}</b> <span class="k">${esc(d[2])}</span><br><small class="muted">${d[4].length} líneas${S.best['d-'+d[0]]?' · mejor '+S.best['d-'+d[0]]+'%':''}</small></button>`).join('')}</div>
+  <div class="card"><button class="btn full" data-act="qdial">Practicar respuestas (todos los diálogos)</button></div></div>`}
+function vDD(){const d=DIAL.find(x=>x[0]===V.id);
+  return `<div class="wrap"><button class="btn ghost" data-act="go" data-v="dial">Volver</button><div class="card hero"><h2>${esc(d[1])} <span class="k">${esc(d[2])}</span></h2><p>${esc(d[3])}</p>
+  <div class="chips2"><button class="chipbtn ${S.opts.rom?'on':''}" data-act="opt" data-k="rom">Romanización</button><button class="chipbtn ${S.opts.slow?'on':''}" data-act="opt" data-k="slow">Voz lenta</button></div>
+  <div class="grid2" style="margin-top:10px"><button class="btn" data-act="playall" data-id="${d[0]}">Escuchar todo</button><button class="btn sec" data-act="qd" data-id="${d[0]}">Practicar respuestas</button></div></div>
+  <div class="stack">${d[4].map((l,i)=>{const sh=S.shadow[d[0]+i];return `<div class="card" id="ln${i}"><div class="row" style="justify-content:space-between"><small class="muted">${esc(l[0])}</small>${spk(l[1])}</div><div class="k" style="font-size:1.3rem;font-weight:700;margin:4px 0">${esc(l[1])}</div>${S.opts.rom?`<div class="rom">${esc(l[2])}</div>`:''}<div class="es">${esc(l[3])}</div>
+  <div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap"><small class="muted">Repítela en voz alta:</small><button class="chipbtn ${sh===1?'on':''}" data-act="sh" data-k="${d[0]}${i}" data-v="1">Me costó</button><button class="chipbtn ${sh===2?'on':''}" data-act="sh" data-k="${d[0]}${i}" data-v="2">Bien</button></div></div>`}).join('')}</div></div>`}
+function vGram(){return `<div class="wrap"><div class="card hero"><h2>Gramática de nivel inicial</h2><p>Estructuras que aparecen en el nivel TOPIK I. Aprende una al día.</p><button class="btn full" data-act="qgram">Practicar gramática (${GQ2.split('\n').length} preguntas)</button></div>
+  <div class="stack">${GRAM.map(g=>`<div class="card"><b class="k">${esc(g[0])}</b> <span class="muted">· ${esc(g[1])}</span><p>${esc(g[2])}</p><div class="row" style="justify-content:space-between"><div><div class="k" style="font-size:1.25rem;font-weight:700">${esc(g[3])}</div><div class="rom">${esc(g[4])}</div><div class="es">${esc(g[5])}</div></div>${spk(g[3])}</div></div>`).join('')}</div></div>`}
+function vSurv(){return `<div class="wrap"><div class="card hero"><h2>Sobrevivir en Corea</h2><p>Carteles y palabras que verás a diario, y los números de emergencia.</p><button class="btn full" data-act="qsurv">Practicar carteles</button></div>
+  <div class="card"><h3>Números de emergencia</h3><div class="stack">${EMERG.map(e=>`<div class="row" style="justify-content:space-between"><span style="font-size:1.5rem;font-weight:800;color:var(--rose-d);min-width:64px">${esc(e[0])}</span><span style="flex:1;margin-left:12px"><b>${esc(e[1])}</b><br><small class="muted">${esc(e[2])}</small></span></div>`).join('')}</div></div>
+  <div class="grid2">${SURV.map(s=>`<button class="card btn ghost" style="display:block;text-align:center" data-act="say" data-t="${esc(s[0])}"><div class="k" style="font-size:1.4rem;font-weight:700">${esc(s[0])}</div><div class="rom">${esc(s[1])}</div><div class="es">${esc(s[2])}</div></button>`).join('')}</div></div>`}
+function vLib(){const cats=[...new Set(LIB.map(l=>l[0]))];const f=V.f||'Todo';
+  return `<div class="wrap"><div class="card hero"><h2>Biblioteca de recursos</h2><p>Recursos para seguir aprendiendo con cursos, vídeos y hablantes reales. Los enlaces se abren fuera de la app. Los precios pueden cambiar, así que confírmalos en cada sitio.</p></div>
+  <div class="tabs" style="margin:8px 0">${['Todo',...cats].map(c=>`<button class="tab ${c===f?'on':''}" data-act="lf" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+  <div class="stack">${LIB.filter(l=>f==='Todo'||l[0]===f).map(l=>`<div class="card"><b>${esc(l[1])}</b><div class="chips2" style="margin:6px 0"><span class="pill l">${esc(l[3])}</span><span class="pill">${esc(l[4])}</span></div><p>${esc(l[5])}</p><a class="btn sec" href="${esc(l[2])}" target="_blank" rel="noopener noreferrer">Abrir sitio</a></div>`).join('')}</div>
+  ${f==='Hablar con personas'||f==='Todo'?`<div class="card"><h3>Seguridad en intercambios de idiomas</h3><ul>${SAFE.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>`:''}
+  <div class="card"><button class="btn ghost full" data-act="go" data-v="help">Cómo instalar esta app</button></div></div>`}
+function vHelp(){return `<div class="wrap"><button class="btn ghost" data-act="go" data-v="lib">Volver</button><div class="card hero"><h2>Instalar y usar sin conexión</h2><p>Este enlace funciona en el navegador. Para instalarla como una app en tu pantalla de inicio y usarla sin internet necesitas el paquete que te di en el chat, alojado en un sitio gratuito.</p></div>
+  <div class="card"><h3>iPhone o iPad (Safari)</h3><p>Abre el enlace de tu app alojada, toca el botón de compartir y elige «Añadir a pantalla de inicio».</p><h3>Android (Chrome)</h3><p>Abre el enlace, toca el menú de tres puntos y elige «Instalar app» o «Añadir a pantalla de inicio».</p><h3>Computadora (Chrome o Edge)</h3><p>Abre el enlace y pulsa el icono de instalar en la barra de direcciones.</p></div>
+  <div class="card"><h3>Voz coreana</h3><p>El audio usa la voz de tu dispositivo. Si no suena, instala una voz coreana en los ajustes de idioma o de accesibilidad del sistema (voz de lectura en voz alta) y vuelve a abrir la app.</p></div>
+  <div class="card"><h3>Tu progreso</h3><p>Se guarda en este navegador y dispositivo. Si borras los datos del navegador, se pierde.</p></div></div>`}
+
+/* Eventos */
+function lastAns(){}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t){return}const a=t.dataset.act;
+  if(a==='say'){say(t.dataset.t);return}
+  if(a==='go'){view(t.dataset.v,t.dataset.id?{id:t.dataset.id}:null);return}
+  if(a==='wk'){view('ruta',{open:V.open===+t.dataset.i?-1:+t.dataset.i});return}
+  if(a==='dd'){view('dd',{id:t.dataset.id});return}
+  if(a==='opt'){S.opts[t.dataset.k]=!S.opts[t.dataset.k];save();render();return}
+  if(a==='sh'){const k=t.dataset.k;S.shadow[k]=S.shadow[k]===+t.dataset.v?0:+t.dataset.v;save();const y=scrollY;render();scrollTo(0,y);return}
+  if(a==='playall'){const d=DIAL.find(x=>x[0]===t.dataset.id);let i=0;const nx=()=>{if(i>=d[4].length)return;const l=d[4][i];const el=$('#ln'+i);if(el)el.style.outline='2px solid var(--rose)';say(l[1],()=>{if(el)el.style.outline='';i++;setTimeout(nx,500)})};nx();return}
+  if(a==='qd'){const d=DIAL.find(x=>x[0]===t.dataset.id);const qs=dialQs().filter(q=>q.small.startsWith(d[1]));if(!qs.length){toast('Este diálogo no tiene turnos para practicar.');return}runQuiz('Respuestas: '+d[1],shuffle(qs),'d-'+d[0],'dd',d[0]);return}
+  if(a==='qdial'){runQuiz('Respuestas de diálogos',shuffle(dialQs()).slice(0,12),'dial','dial');return}
+  if(a==='qgram'){runQuiz('Gramática',shuffle(gqs()),'gram','gram');return}
+  if(a==='qsurv'){runQuiz('Carteles',shuffle(survQs()).slice(0,15),'surv','surv');return}
+  if(a==='sim'){runQuiz('Simulacro (no oficial)',simQs(),'sim','ruta');return}
+  if(a==='ans'){if(Q.sel!=null)return;Q.sel=+t.dataset.i;const q=Q.qs[Q.i];if(q.opts[Q.sel].ok)Q.ok++;render();return}
+  if(a==='next'){Q.sel=null;Q.i++;if(Q.i>=Q.qs.length){view('result');return}render();return}
+  if(a==='again'){runQuiz(Q.title,shuffle(Q.qs).map(q=>Object.assign({},q,{opts:shuffle(q.opts)})),Q.key,Q.back,Q.backId);return}
+  if(a==='lf'){view('lib',{f:t.dataset.c});return}
+});
+document.addEventListener('change',e=>{const t=e.target.closest('input[data-act="task"]');if(t){S.tasks[t.dataset.k]=t.checked;save();const o=V.open;V={name:'ruta',open:o};render()}});
+document.addEventListener('click',e=>{const b=e.target.closest('.nav button');if(b)view(b.dataset.t)});
+(function(){const p=$('#petals');if(!p)return;for(let i=0;i<14;i++){const d=document.createElement('div');const s=8+Math.random()*10;d.className='petal';d.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s*.8}px;animation-duration:${12+Math.random()*14}s;animation-delay:${-Math.random()*20}s;--dx:${(Math.random()*120-60)|0}px`;p.appendChild(d)}})();
+$('#top').innerHTML='<div class="row"><div class="logo"><span>✦</span><div>한글 벚꽃 2<small>Ruta y biblioteca</small></div></div></div>';
+render();
+
+if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+</script></body></html>
